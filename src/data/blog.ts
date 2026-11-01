@@ -346,7 +346,7 @@ Keeping a consistent design across all packaging formats creates a cohesive visu
 ## FAQs
 
 **Q: How much does custom burger paper cost?**
-A: Online orders are $40.00 per 1,000 sheets on our standard printed build, with free shipping to the US, UK, Canada and Australia. Special sizes, materials and finishes are priced by written quote.
+A: Online orders are $40.00 per 1,000 sheets on our standard printed build, with free shipping to the US, UK, Canada and Australia. Special sizes, materials and finishes are priced by quote.
 
 **Q: Can I order burger paper without full-color printing to save cost?**
 A: Yes. Single-color logo printing is available at a lower cost than full-color and still delivers strong brand presence.
@@ -665,12 +665,12 @@ Online orders are $40.00 per 1,000 sheets on our standard printed build, and the
 
 | Order Volume | Price |
 |---|---|
-| 500–999 sheets | Written quote |
+| 500–999 sheets | Quote |
 | 1,000 sheets | $40.00 |
 | 5,000 sheets | $200.00 |
 | 20,000 sheets | $800.00 |
 
-Shipping is free to the US, UK, Canada and Australia. Special sizes, materials and finishes are priced by written quote.
+Shipping is free to the US, UK, Canada and Australia. Special sizes, materials and finishes are priced by quote.
 
 ## What Goes Into the Price?
 
