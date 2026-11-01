@@ -9,7 +9,6 @@ import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import { products, getProductBySlug, getRelatedProducts } from '../../data/products';
 import { blogPosts } from '../../data/blog';
-import legacyRatingsData from '../../data/legacy-ratings.json';
 
 export async function getStaticPaths() {
   return products.map(p => ({ params: { slug: p.slug } }));
@@ -43,9 +42,6 @@ const priceValidUntil = (() => {
   d.setFullYear(d.getFullYear() + 1);
   return d.toISOString().slice(0, 10);
 })();
-
-const legacyRating = (legacyRatingsData as Record<string, any>)[product.slug] as
-  { aggregateRating: Record<string, string | number> } | undefined;
 
 const productSchema = {
   "@context": "https://schema.org",
@@ -86,13 +82,9 @@ const productSchema = {
       "applicableCountry": SHIP_COUNTRIES.map((c) => c.code),
       "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
       "merchantReturnLink": "https://thewaxpapers.co/terms-and-conditions/",
-      "description": "Custom-printed products are not returnable; defective or misprinted orders are replaced or credited when reported within 5 business days of delivery."
+      "description": "Custom-printed products cannot be returned for change of mind. Defective, damaged or misprinted orders reported within 14 days of delivery with photos get a free replacement or a refund, and we pay the shipping. Refunds are issued within 10 business days of approval."
     }
-  },
-  // Restored 2026-10-05: product pages emitted this aggregateRating from launch
-  // until 2026-08-06 (same figures as the visible star badge). Values come
-  // verbatim from src/data/legacy-ratings.json; products without an entry get none.
-  ...(legacyRating ? { "aggregateRating": legacyRating.aggregateRating } : {})
+  }
 };
 
 const productFaqs = withExtras(Astro.url.pathname, product.faqs);
@@ -119,8 +111,6 @@ const breadcrumbSchema = {
   ]
 };
 
-const fullStars = Math.floor(product.ratingValue);
-const hasHalf = product.ratingValue % 1 >= 0.5;
 
 // Vary section headings and weave each product's own materials, printing
 // options, and uses into the narrative sections, so no two product pages share
@@ -165,7 +155,7 @@ const brandHeading = pickVariant([
 ], 2);
 const foodSafeHeading = pickVariant([
   `Food-Safe ${product.title} for Direct Contact`,
-  `FDA-Compliant ${product.title} You Can Trust`,
+  `Food-Safe ${product.title} You Can Trust`,
   `Why ${product.title} Is Safe for Food`,
 ], 1);
 ---
@@ -211,9 +201,6 @@ const foodSafeHeading = pickVariant([
             height="400"
             id="mainProductImg"
           />
-          <div class="gallery-badge">
-            <span>★ {product.ratingValue}</span>
-          </div>
         </div>
         {product.images.length > 1 && (
           <div class="product-gallery-thumbs">
@@ -235,13 +222,6 @@ const foodSafeHeading = pickVariant([
       <div class="product-info">
         <div class="product-info-top">
           <span class="product-cat section-tag">{product.category}</span>
-          <div class="product-rating">
-            <span class="stars" aria-label={`${product.ratingValue} out of 5 stars`}>
-              {'★'.repeat(fullStars)}{hasHalf ? '½' : ''}{'☆'.repeat(5 - fullStars - (hasHalf ? 1 : 0))}
-            </span>
-            <strong>{product.ratingValue}</strong>
-            <span class="rating-count">({product.ratingCount} reviews)</span>
-          </div>
         </div>
 
         <h1 class="product-h1">{product.h1}</h1>
@@ -261,11 +241,11 @@ const foodSafeHeading = pickVariant([
         <div class="product-trust-row">
           <div class="trust-badge">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-            FDA-Compliant
+            Food-Safe
           </div>
           <div class="trust-badge">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-            Ships Nationwide
+            Free Shipping
           </div>
           <div class="trust-badge">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -295,11 +275,11 @@ const foodSafeHeading = pickVariant([
         <div class="iq-left reveal">
           <span class="section-tag">Instant Quote</span>
           <h2 class="iq-heading">Get a Quote for {product.title}</h2>
-          <p class="iq-sub">Fill in the short form and we'll get back to you within 1 business day with pricing and lead times.</p>
+          <p class="iq-sub">Need a smaller run, a special size or a different finish? Fill in the short form and we'll reply within 1 business day with a written price and lead time.</p>
           <ul class="iq-bullets">
             <li><span aria-hidden="true">✓</span> Free, no-obligation quote</li>
             <li><span aria-hidden="true">✓</span> Response within 1 business day</li>
-            <li><span aria-hidden="true">✓</span> Wholesale pricing available</li>
+            <li><span aria-hidden="true">✓</span> Written pricing for custom runs</li>
             <li><span aria-hidden="true">✓</span> Free digital proof included</li>
           </ul>
           <div class="iq-contact">
@@ -341,7 +321,7 @@ const foodSafeHeading = pickVariant([
 
             <div class="iq-group">
               <label class="iq-label" for="iq-phone">Phone Number</label>
-              <input class="iq-input" type="tel" id="iq-phone" name="phone" autocomplete="tel" placeholder="(555) 000-0000" />
+              <input class="iq-input" type="tel" id="iq-phone" name="phone" autocomplete="tel" placeholder="Phone number" />
             </div>
 
             <div class="iq-group">
@@ -376,10 +356,10 @@ const foodSafeHeading = pickVariant([
         <div class="product-answer-text">
           <h2 class="product-answer-h2">What Is {product.title}?</h2>
           <p>
-            {product.title} from The Wax Papers are custom-printed food packaging papers manufactured to FDA standards for direct food contact. Each sheet is produced from {materialsPhrase} and printed with your logo, brand colors, or a full-sheet design using food-grade inks — trusted for {usesPhrase} by food businesses across all 50 states.
+            {product.title} from The Wax Papers are custom-printed food packaging papers made for direct food contact. Each sheet is produced from {materialsPhrase} and printed with your logo, brand colors, or a full-sheet design using food-grade inks — made for {usesPhrase}.
           </p>
           <p>
-            <strong>Key facts:</strong> Order online at $40.00 per 1,000 sheets with free US shipping · Quoted runs from 500 sheets · Ships nationwide from Bensalem, PA · 8–12 business day production · Free digital proof included · No setup fees on standard orders.
+            <strong>Key facts:</strong> Order online at $40.00 per 1,000 sheets with free shipping to the US, UK, Canada and Australia · Quoted runs from 500 sheets · Ships from Bensalem, PA · 8–12 business day production · Free digital proof included · Defects reported within 14 days are replaced or refunded at our cost.
           </p>
           <div class="product-answer-links">
             <a href="/get-quote/" class="btn btn-primary">Get a Free Quote</a>
@@ -529,16 +509,16 @@ const foodSafeHeading = pickVariant([
           <span class="section-tag">Food-Safe Performance</span>
           <h2>{foodSafeHeading}</h2>
           <p>
-            All {product.title} supplied by The Wax Papers is manufactured from FDA-compliant materials — every coating, ink, and adhesive across our {materialsPhrase} meets or exceeds food-safety standards for direct food contact in the USA.
+            All {product.title} supplied by The Wax Papers is made from food-safe materials — every coating, ink, and adhesive across our {materialsPhrase} is chosen for direct food contact.
           </p>
           <p>
             For {catLower} operations and other food businesses, our {product.title.toLowerCase()} hold up in real service conditions, not just in testing. We supply restaurants, delis, bakeries, and food trucks nationwide.
           </p>
           <ul class="split-list">
-            <li>✓ FDA-compliant materials and inks</li>
-            <li>✓ Tested for direct food contact safety</li>
+            <li>✓ food-safe materials and inks</li>
+            <li>✓ Chosen for direct food contact</li>
             <li>✓ Consistent quality across all batch sizes</li>
-            <li>✓ Nationwide shipping from Pennsylvania</li>
+            <li>✓ Free shipping from Pennsylvania</li>
           </ul>
         </div>
       </div>
@@ -552,7 +532,7 @@ const foodSafeHeading = pickVariant([
         <div class="section-header">
           <span class="section-tag">You May Also Need</span>
           <h2 class="section-title">Related Custom Food Paper Products</h2>
-          <p class="section-subtitle">Other popular products from The Wax Papers, trusted by food businesses across the USA.</p>
+          <p class="section-subtitle">Other custom food papers from The Wax Papers that pair well with this one.</p>
         </div>
         <div class="related-grid">
           {related.map(rp => (

@@ -16,24 +16,18 @@ const homeSchema = [{
   "breadcrumb": { "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thewaxpapers.co" }] }
 }];
 
-const testimonials = [
-  { name: "Marcus T.", role: "Flame Burger — Austin, TX", rating: 5, text: "Two years of ordering custom burger paper from The Wax Papers. Quality is consistent, lead times are reliable, and our customers always comment on the branding." },
-  { name: "Sarah K.", role: "Brooklyn Deli Co — New York, NY", rating: 5, text: "Custom deli paper arrived on time, colors exactly as approved. The food-safe certification gave us complete peace of mind. We order every month." },
-  { name: "James R.", role: "Red Mesa Tacos — Phoenix, AZ", rating: 5, text: "The taco wrapping paper handles our saucy fillings without any grease bleed-through. Full-color printing made our brand look professional from day one." },
-  { name: "Linda M.", role: "Sweet Crumb Bakery — Chicago, IL", rating: 5, text: "From parchment paper for our ovens to tissue paper for our gift boxes, The Wax Papers covers all our bakery packaging needs." },
-];
-
 const industries = [
   "Restaurants", "Bakeries", "Delis & Butchers", "Food Trucks", "Cafes", "Burger Joints",
   "Taco Shops", "Pizza Shops", "Cheese Shops", "Seafood Restaurants", "Sandwich Shops", "Catering"
 ];
 
 const faqs = [
-  { q: "What is the minimum order quantity?", a: "Minimum order starts at 500 sheets for most products — accessible for independent restaurants, food trucks, and small bakeries." },
+  { q: "What is the minimum order quantity?", a: "Online orders are $40.00 per 1,000 sheets, and quoted runs start at 500 sheets for most products — accessible for independent restaurants, food trucks, and small bakeries." },
   { q: "How long does production take?", a: "Standard production is 8–12 business days after artwork approval. We provide a digital proof before any order enters production." },
-  { q: "Are your food papers FDA-compliant?", a: "Yes. All products use FDA-compliant materials and food-safe inks approved for direct food contact in the USA." },
+  { q: "Are your food papers food-safe?", a: "Yes. All products use food-safe materials and inks made for direct food contact." },
   { q: "Can I print full-color on the papers?", a: "Yes. We offer single-color, 2–4 color flexo, full-color CMYK, and all-over pattern printing on every product." },
-  { q: "Do you ship across all 50 states?", a: "Yes. We ship nationwide from our Bensalem, Pennsylvania facility with competitive freight rates to all 50 states." },
+  { q: "Do you ship across all 50 states?", a: "Yes. We ship nationwide from Bensalem, Pennsylvania with free shipping to all 50 states, the UK, Canada and Australia." },
+  { q: "What happens if my order arrives damaged or misprinted?", a: "Tell us within 14 days of delivery and send photos. We send a free replacement or give you a refund, and we pay the shipping. Refunds are issued within 10 business days of approval. Because every order is printed to your artwork, we cannot take change-of-mind returns." },
   { q: "Can I get samples before ordering?", a: "Yes. Sample packs are available on request so you can review quality before placing a full order." },
 ];
 ---
@@ -66,7 +60,7 @@ const faqs = [
           Papers in the USA
         </h1>
         <p class="hero-sub">
-          Brand every wrap, every basket, every delivery. FDA-compliant custom food papers printed with your logo and shipped to all 50 states.
+          Brand every wrap, every basket, every delivery. Food-safe custom food papers printed with your logo and shipped free to all 50 states.
         </p>
         <div class="hero-actions">
           <a href="/get-quote/" class="btn btn-primary hero-cta-main">
@@ -79,7 +73,7 @@ const faqs = [
         <div class="hero-trust">
           <div class="trust-pill">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-            FDA Compliant
+            Food-Safe
           </div>
           <div class="trust-pill">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
@@ -120,8 +114,8 @@ const faqs = [
           <span>Products</span>
         </div>
         <div class="mosaic-chip chip-b">
-          <strong>4.8 ★</strong>
-          <span>Rated</span>
+          <strong>$40</strong>
+          <span>Per 1,000 sheets</span>
         </div>
       </div>
     </div>
@@ -175,10 +169,6 @@ const faqs = [
               <span class="mag-cat">{p.category}</span>
               <h3 class="mag-title">{p.title}</h3>
               {i < 2 && <p class="mag-desc">{p.intro.slice(0, 100)}…</p>}
-              <div class="mag-rating">
-                <span class="stars" aria-label={`${p.ratingValue} stars`}>{'★'.repeat(Math.floor(p.ratingValue))}{'☆'.repeat(5-Math.floor(p.ratingValue))}</span>
-                <span>{p.ratingValue}</span>
-              </div>
             </div>
           </a>
         ))}
@@ -213,9 +203,9 @@ const faqs = [
         <div class="why-right">
           <div class="why-cards">
             {[
-              { icon: "🛡️", title: "FDA Compliant", desc: "Every material and ink meets FDA standards for direct food contact." },
+              { icon: "🛡️", title: "Food-Safe", desc: "Every material and ink we use is made for direct food contact." },
               { icon: "🖨️", title: "Full-Color Printing", desc: "Your logo, brand colors, and design on every single sheet." },
-              { icon: "🚚", title: "Ships All 50 States", desc: "Fast reliable freight from our Pennsylvania facility nationwide." },
+              { icon: "🚚", title: "Ships All 50 States", desc: "Free shipping from Pennsylvania to every state, plus the UK, Canada and Australia." },
               { icon: "📦", title: "Low Minimums", desc: "500 sheet minimums make custom printing accessible for all operators." },
               { icon: "⏱️", title: "8–12 Day Lead Time", desc: "Consistent production windows so you can plan stock reliably." },
               { icon: "✏️", title: "Free Artwork Review", desc: "Pre-press team reviews files and sends a digital proof before production." },
@@ -249,7 +239,7 @@ const faqs = [
           { n: "01", title: "Request a Quote", desc: "Fill in our online form with your product, size, quantity, and print requirements.", icon: "📋" },
           { n: "02", title: "Submit Artwork", desc: "Send your logo in AI, EPS, or high-res PDF. Our team handles the rest.", icon: "🎨" },
           { n: "03", title: "Approve Proof", desc: "We send a digital proof for sign-off before any production begins.", icon: "✅" },
-          { n: "04", title: "Delivered to You", desc: "Your branded food papers produced and shipped in 8–12 business days.", icon: "📬" },
+          { n: "04", title: "Delivered to You", desc: "Production takes 8–12 business days after proof approval, then shipping is free and takes 2–5 business days in the US or 5–10 to the UK, Canada and Australia.", icon: "📬" },
         ].map((s, i) => (
           <div class="tl-step reveal" style={`animation-delay:${i*0.1}s`}>
             <div class="tl-node">
@@ -318,7 +308,7 @@ const faqs = [
       <div class="section-header centered">
         <span class="section-tag">Paper Types</span>
         <h2 class="section-title" id="materials-heading">Food-Safe Papers for Every Application</h2>
-        <p class="section-subtitle">FDA-compliant materials matched to your food type and service.</p>
+        <p class="section-subtitle">Food-safe materials matched to your food type and service.</p>
       </div>
       <div class="mat-scroll">
         {[
@@ -363,33 +353,6 @@ const faqs = [
       <div class="usa-band-img reveal">
         <img src="/images/products/custom-food-basket-liners/Custom Food Basket liners-TCB-1.webp"
              alt="Custom food basket liners shipped across the USA" loading="lazy" decoding="async" width="1000" height="380" />
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════════
-       TESTIMONIALS — overlapping card layout
-  ═══════════════════════════════════════════ -->
-  <section class="section testi-section" aria-labelledby="testi-heading">
-    <div class="container">
-      <div class="section-header centered">
-        <span class="section-tag">Customer Reviews</span>
-        <h2 class="section-title" id="testi-heading">Trusted by Food Businesses Across the USA</h2>
-      </div>
-      <div class="testi-grid">
-        {testimonials.map((t, i) => (
-          <div class:list={['testi-card reveal', { 'testi-featured': i === 0 }]}>
-            <div class="testi-stars" aria-label={`${t.rating} out of 5`}>{'★'.repeat(t.rating)}</div>
-            <blockquote class="testi-quote">"{t.text}"</blockquote>
-            <footer class="testi-footer">
-              <div class="testi-avatar" aria-hidden="true">{t.name[0]}</div>
-              <div>
-                <cite class="testi-name">{t.name}</cite>
-                <span class="testi-role">{t.role}</span>
-              </div>
-            </footer>
-          </div>
-        ))}
       </div>
     </div>
   </section>

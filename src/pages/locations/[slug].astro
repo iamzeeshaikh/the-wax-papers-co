@@ -68,9 +68,9 @@ const deliveryHeading = pick([
 const firstFaqQ = `Do you deliver custom food papers to ${loc.city}?`;
 const faqs = [
   { q: firstFaqQ, a: loc.faqCityAnswer },
-  { q: `What's the minimum order for ${loc.city} businesses?`, a: `Our minimum order starts at 500 sheets, which keeps custom printing accessible for independent ${loc.city} spots and small kitchens — not just large groups. There are no hidden setup fees on standard orders.` },
+  { q: `What's the minimum order for ${loc.city} businesses?`, a: `Online orders are $40.00 per 1,000 sheets, and quoted runs start at 500 sheets, which keeps custom printing accessible for independent ${loc.city} spots and small kitchens — not just large groups. There are no hidden setup fees on standard orders.` },
   { q: `Can I print my logo and brand colors on the paper?`, a: `Absolutely. Every order is printed to your artwork — logo, brand colors, or a full-sheet design — using food-safe inks. We send a free digital proof for approval before anything goes to print.` },
-  { q: `Are your food papers safe for direct food contact?`, a: `Yes. All our papers are FDA-compliant and made from food-safe, grease-resistant materials, printed with food-grade inks suitable for direct contact with hot and cold food.` },
+  { q: `Are your food papers safe for direct food contact?`, a: `Yes. All our papers are made from food-safe, grease-resistant materials, printed with food-grade inks suitable for direct contact with hot and cold food.` },
   { q: `What paper types can ${loc.city} kitchens choose from?`, a: `You can choose greaseproof, kraft, deli, burger, sandwich, and butcher papers, plus tissue and liners — matched to your food and format. Ask us to recommend the right stock for your menu.` },
   { q: `Are the papers grease-resistant enough for hot and oily food?`, a: `Yes. Our papers are engineered to resist grease and moisture, so they hold up under burgers, fried food, and saucy dishes without soaking through or bleeding the print — ideal for busy ${loc.city} service.` },
   { q: `Do you offer both sheets and rolls?`, a: `We supply pre-cut sheets in standard and custom sizes, plus rolls for wrapping and lining. Tell us your format and we'll quote the option that fits your ${loc.city} operation.` },
@@ -162,7 +162,7 @@ const breadcrumbSchema = {
           <span>{loc.stat}</span>
         </div>
         <ul class="loc-hero-list">
-          <li><span aria-hidden="true">✓</span> Printed to your logo &amp; brand colours</li>
+          <li><span aria-hidden="true">✓</span> Printed to your logo &amp; brand colors</li>
           <li><span aria-hidden="true">✓</span> Food-safe, grease-resistant papers</li>
           <li><span aria-hidden="true">✓</span> Delivered across {loc.city}</li>
           <li><span aria-hidden="true">✓</span> Free digital proof · low minimums</li>
@@ -176,10 +176,10 @@ const breadcrumbSchema = {
     <div class="container">
       <h2 class="loc-answer-h2">{answerHeading}</h2>
       <p>
-        The Wax Papers prints custom, food-safe wrapping papers for restaurants, takeaways, cafes and street-food traders across {loc.city} and {loc.state}. Every sheet is produced to your artwork with food-grade inks, so your branding travels with the food from the counter to the customer. {answerLine.pre}<a href={WL[0].href} class="prose-link">{WL[0].text}</a>{answerLine.post}
+        The Wax Papers prints custom, food-safe wrapping papers for restaurants, takeout counters, cafes and street-food traders across {loc.city} and {loc.state}. Every sheet is produced to your artwork with food-grade inks, so your branding travels with the food from the counter to the customer. {answerLine.pre}<a href={WL[0].href} class="prose-link">{WL[0].text}</a>{answerLine.post}
       </p>
       <p class="loc-keyfacts">
-        <strong>Key facts:</strong> Minimum order 500 sheets · Printed to your design · Free digital proof · No setup fees on standard orders · Delivered throughout {loc.city}.
+        <strong>Key facts:</strong> Order online at $40.00 per 1,000 sheets · Quoted runs from 500 sheets · Printed to your design · Free digital proof · Free shipping throughout {loc.city}.
       </p>
     </div>
   </section>
@@ -252,7 +252,7 @@ const breadcrumbSchema = {
         <h2 class="section-title">Papers Built for Real {loc.city} Service</h2>
       </div>
       <div class="loc-safety-grid">
-        <div class="loc-safety-tile"><strong>FDA-compliant</strong><p>Food-safe materials and food-grade inks, safe for direct contact with hot and cold food.</p></div>
+        <div class="loc-safety-tile"><strong>Food-safe</strong><p>Food-safe materials and food-grade inks, safe for direct contact with hot and cold food.</p></div>
         <div class="loc-safety-tile"><strong>Grease &amp; moisture resistant</strong><p>Holds up under oily, saucy, and juicy food without soaking through or falling apart.</p></div>
         <div class="loc-safety-tile"><strong>Print that stays sharp</strong><p>Food-safe inks keep your logo crisp and vivid, even against grease and heat.</p></div>
         <div class="loc-safety-tile"><strong>Consistent reorders</strong><p>We store your artwork so every {loc.city} reorder matches the last, batch after batch.</p></div>

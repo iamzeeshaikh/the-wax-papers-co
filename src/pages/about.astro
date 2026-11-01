@@ -52,7 +52,7 @@ const breadcrumbSchema = {
         <span class="section-tag about-tag">Who We Are</span>
         <h1 class="about-h1">Packaging That <em>Tells Your Story</em></h1>
         <p class="about-hero-desc">
-          The Wax Papers is a USA-based custom food packaging supplier trusted by restaurants, delis, bakeries, and food trucks across all 50 states. Every product we make is an extension of your brand.
+          The Wax Papers is a USA-based custom food packaging supplier for restaurants, delis, bakeries, and food trucks across all 50 states. Every product we make is an extension of your brand.
         </p>
         <div class="about-hero-btns">
           <a href="/get-quote/" class="btn btn-primary">Get a Free Quote</a>
@@ -81,8 +81,8 @@ const breadcrumbSchema = {
             <span class="about-stat-lbl">Day Lead Time</span>
           </div>
           <div class="about-trust-badges">
-            <span>✓ FDA-Compliant</span>
-            <span>✓ Ships Nationwide</span>
+            <span>✓ Food-Safe</span>
+            <span>✓ Free US, UK, CA &amp; AU Shipping</span>
             <span>✓ No Setup Fees</span>
           </div>
         </div>
@@ -104,7 +104,7 @@ const breadcrumbSchema = {
               <circle cx="24" cy="24" r="24" fill="rgba(74,124,89,0.15)"/>
               <path d="M14 24h20M24 14v20" stroke="#4a7c59" stroke-width="2.5" stroke-linecap="round"/>
             </svg>
-            <span>FDA-Compliant Materials</span>
+            <span>Food-Safe Materials</span>
           </div>
         </div>
         <div class="about-text">
@@ -114,7 +114,7 @@ const breadcrumbSchema = {
             At The Wax Papers, we believe packaging is an extension of your brand. Every custom food papers we produce is a chance for your business to make a lasting impression — on the counter, at the table, and in the delivery bag.
           </p>
           <p>
-            We supply custom-printed wax papers, greaseproof papers, deli papers, butcher papers, pizza liners, and more to restaurants, delis, bakeries, and food trucks across all 50 states. Every product is FDA-compliant, food-safe, and printed with your brand using high-quality inks.
+            We supply custom-printed wax papers, greaseproof papers, deli papers, butcher papers, pizza liners, and more to restaurants, delis, bakeries, and food trucks across all 50 states. Every product is food-safe, and printed with your brand using high-quality inks.
           </p>
           <p>
             Based in Bensalem, Pennsylvania, we operate as a reliable wholesale partner for food businesses that need consistent quality, reliable lead times, and pricing that makes sense at scale.
@@ -122,7 +122,7 @@ const breadcrumbSchema = {
           <div class="about-mission-checks">
             <span>✓ No hidden setup fees</span>
             <span>✓ Digital proof before production</span>
-            <span>✓ Reorder matching guaranteed</span>
+            <span>✓ Artwork stored for matching reorders</span>
           </div>
         </div>
       </div>
@@ -142,7 +142,7 @@ const breadcrumbSchema = {
           {
             icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>`,
             title: "Food Safety First",
-            desc: "Every product we supply meets FDA food safety standards. We do not compromise on material quality or ink safety for direct food contact."
+            desc: "Every product we supply is made from food-contact materials. We do not compromise on material quality or ink safety for direct food contact."
           },
           {
             icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>`,
@@ -183,7 +183,7 @@ const breadcrumbSchema = {
             { number: "25+", label: "Custom Products", sub: "From wax papers to pizza liners" },
             { number: "50", label: "States Served", sub: "Coast to coast delivery" },
             { number: "500", label: "Sheet Minimum", sub: "Low minimums, big results" },
-            { number: "8–12", label: "Days Lead Time", sub: "From artwork to your door" },
+            { number: "8–12", label: "Days Lead Time", sub: "Production after proof approval" },
           ].map(s => (
             <div class="stat-box">
               <span class="stat-box-num">{s.number}</span>
@@ -210,7 +210,7 @@ const breadcrumbSchema = {
           { step: "01", title: "Request a Quote", desc: "Fill out our quote form or call us directly. Tell us your product, quantity, and design requirements." },
           { step: "02", title: "Artwork Review", desc: "Our pre-press team reviews your logo or artwork and provides a free digital proof for your approval." },
           { step: "03", title: "Production", desc: "Once you approve the proof, we go to press. Most orders are in production within 2 business days." },
-          { step: "04", title: "Delivery", desc: "Your custom food papers ship from our Pennsylvania facility to anywhere in the USA in 8–12 business days total." },
+          { step: "04", title: "Delivery", desc: "Production takes 8–12 business days after proof approval, then shipping is free and takes 2–5 business days in the US or 5–10 to the UK, Canada and Australia." },
         ].map((p, i) => (
           <div class="process-node reveal">
             <div class="process-icon">{p.step}</div>
@@ -230,7 +230,7 @@ const breadcrumbSchema = {
           <span class="section-tag">Our Location</span>
           <h2 class="section-title">Bensalem, Pennsylvania — Shipping Nationwide</h2>
           <p>
-            Our fulfillment center is located at 1121 Neshaminy Valley Drive, Bensalem, Pennsylvania 19020. From here, we ship custom food packaging to food businesses in all 50 states — from New York delis to California food trucks and Texas burger chains.
+            Our business address is 1121 Neshaminy Valley Drive, Bensalem, Pennsylvania 19020. From here, we ship custom food packaging to food businesses in all 50 states — from New York delis to California food trucks and Texas burger chains.
           </p>
           <div class="about-address-card">
             <div class="address-icon" aria-hidden="true">
@@ -266,7 +266,7 @@ const breadcrumbSchema = {
       <div class="about-cta-inner">
         <span class="section-tag about-cta-tag">Ready to Start?</span>
         <h2>Get Your Custom Food Paper Quote</h2>
-        <p>No obligation, no setup fee. Tell us what you need and we'll come back with pricing within one business day.</p>
+        <p>No obligation, no setup fee. Order standard runs online at $40.00 per 1,000 sheets, or tell us what you need and we'll come back with a written price within one business day.</p>
         <div class="about-cta-btns">
           <a href="/get-quote/" class="btn btn-primary">Get a Free Quote</a>
           <a href="/products" class="btn btn-white">Browse All Products</a>

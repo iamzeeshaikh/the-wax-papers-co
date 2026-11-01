@@ -81,7 +81,7 @@ export const locations: LocationCity[] = [
     featuredProducts: ['taco-wrapping-papers', 'custom-food-basket-liners', 'custom-greaseproof-papers'],
     nearbyCities: ['san-diego', 'phoenix', 'portland'],
     faqCityAnswer: 'Yes. We deliver custom food papers throughout Los Angeles County, including Downtown, Koreatown, East LA, Hollywood, and Venice. Orders are printed to your artwork and dispatched on the standard schedule.',
-    stat: 'Trusted by LA taco trucks',
+    stat: 'Built for LA taco trucks',
   },
   {
     slug: 'chicago',
@@ -489,7 +489,7 @@ export const WAX_LINK_POOL = [
 // two-word variant like "taco paper" repeated across the whole site.
 export const WAX_ANCHORS: Record<string, string[]> = {
   'custom-greaseproof-papers': ['greaseproof paper for food service', 'grease-tight greaseproof sheets', 'greaseproof liners for counters'],
-  'custom-burger-papers': ['branded burger wrapping paper', 'custom printed burger wraps', 'burger wraps for takeaways'],
+  'custom-burger-papers': ['branded burger wrapping paper', 'custom printed burger wraps', 'burger wraps for takeout'],
   'custom-deli-papers': ['deli paper for counter service', 'deli counter sheets', 'printed deli paper'],
   'custom-food-papers': ['custom food paper', 'printed food paper', 'branded food sheets'],
   'custom-hot-papers': ['hot food wrapping paper', 'heat-friendly food wraps'],

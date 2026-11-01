@@ -69,9 +69,9 @@ Studies consistently show that branded packaging improves customer recall and en
 
 ## Is Wax Paper Food Safe?
 
-Yes. All wax paper used in food service applications in the USA must meet FDA food safety standards. The wax coating used in food-grade paper is either food-grade paraffin wax or a synthetic alternative that is safe for direct contact with food.
+Yes. Wax paper sold for food service is made for direct food contact. The wax coating used in food-grade paper is either food-grade paraffin wax or a synthetic alternative that is safe for direct contact with food.
 
-At The Wax Papers, all products are FDA-compliant and produced with food-safe inks to ensure no harmful substances transfer to food items.
+At The Wax Papers, all products are food-safe and produced with food-safe inks to ensure no harmful substances transfer to food items.
 
 ## Choosing the Right Wax Paper for Your Business
 
@@ -94,7 +94,7 @@ A: Wax-coated paper is generally not recyclable due to the coating. Uncoated gre
 A: Standard production at The Wax Papers takes 8–12 business days after artwork approval.
 
 **Q: What is the minimum order for custom wax paper?**
-A: Minimum order starts at 500 sheets. Contact us for volume pricing on larger quantities.
+A: Online orders are $40.00 per 1,000 sheets with free shipping to the US, UK, Canada and Australia. Smaller quoted runs start at 500 sheets.
     `,
   },
   {
@@ -147,7 +147,7 @@ Our [custom greaseproof paper](/products/custom-greaseproof-papers/) is used by 
 | Moisture resistance | High | Moderate |
 | Heat tolerance | Low | Moderate to high |
 | Oven-safe | No | Yes (moderate temp) |
-| Compostable | No (wax coating) | Yes (uncoated) |
+| Paper recycling | Usually not (wax coating) | Usually yes (uncoated) |
 | Best for | Cold wrapping | Hot food, baking |
 | Print quality | Good | Excellent |
 
@@ -187,7 +187,7 @@ A: No. Standard wax paper should not be used in an oven or air fryer. Use parchm
 A: Yes. Greaseproof paper feels drier and stiffer. Wax paper feels slightly waxy and slippery to the touch.
 
 **Q: Which is more eco-friendly?**
-A: Uncoated greaseproof paper is recyclable and compostable. Wax paper is neither due to its coating.
+A: Uncoated greaseproof paper can usually go in paper recycling where it is accepted. Wax paper usually cannot because of its coating.
     `,
   },
   {
@@ -258,8 +258,8 @@ Bakeries have different needs — non-stick baking paper for the oven, and prese
 1. **Food type** — greasy vs. dry, hot vs. cold
 2. **Service style** — dine-in, takeout, delivery, food truck
 3. **Brand goals** — single-color logo vs. full-color custom design
-4. **Volume** — high-volume operations benefit from bulk pricing
-5. **Sustainability** — recyclable and compostable options are available
+4. **Volume** — estimate weekly use so you reorder before you run out
+5. **Sustainability** — uncoated, recyclable stock is available
 
 ## FAQs
 
@@ -270,7 +270,7 @@ A: In most cases, yes. A good quality greaseproof food paper handles most food t
 A: Custom deli paper or food paper in a single logo print offers the best value. As order volume grows, full-color printing becomes more cost-effective.
 
 **Q: Do you supply startup restaurants with low minimum orders?**
-A: Yes. Our minimum order starts at 500 sheets, which is accessible for new restaurants just launching their branding.
+A: Yes. Online orders are $40.00 per 1,000 sheets, and quoted runs start at 500 sheets, which is accessible for new restaurants just launching their branding.
     `,
   },
   {
@@ -318,7 +318,7 @@ Beyond branding, custom burger paper must perform. Our burger paper:
 - Uses heavy-duty grease-resistant coating to handle oily burgers
 - Handles the heat of freshly cooked food without breakdown
 - Stays intact through the customer's meal, not just the first bite
-- Complies with FDA food safety standards for direct food contact
+- Is made for direct food contact
 
 The combination of branding and performance is what makes it a worthwhile investment.
 
@@ -345,8 +345,8 @@ Keeping a consistent design across all packaging formats creates a cohesive visu
 
 ## FAQs
 
-**Q: How much does custom burger paper cost per sheet?**
-A: Per-sheet cost depends on order volume, paper type, and print complexity. Contact us for a free quote based on your specific requirements.
+**Q: How much does custom burger paper cost?**
+A: Online orders are $40.00 per 1,000 sheets on our standard printed build, with free shipping to the US, UK, Canada and Australia. Special sizes, materials and finishes are priced by written quote.
 
 **Q: Can I order burger paper without full-color printing to save cost?**
 A: Yes. Single-color logo printing is available at a lower cost than full-color and still delivers strong brand presence.
@@ -502,7 +502,7 @@ Custom sizes are available if your baskets fall outside standard dimensions.
 
 ## Custom Printing Options
 
-Printed basket liners are one of the most cost-effective branding investments in food service. The per-unit cost is low, and every basket served to a customer becomes a branded touchpoint.
+Printed basket liners are one of the simplest ways to brand food service. Every basket served to a customer becomes a branded touchpoint.
 
 Popular print options include:
 - Logo centered on the liner
@@ -526,7 +526,7 @@ Fast casual restaurants benefit from liners that reinforce their brand identity 
 
 1. **Food type** — match grease resistance to your heaviest food item
 2. **Basket size** — confirm liner dimensions before ordering
-3. **Volume** — higher volumes bring per-unit cost down significantly
+3. **Volume** — estimate weekly use so stock lasts between orders
 4. **Design** — full-color vs. single-color based on budget
 
 ## FAQs
@@ -538,10 +538,10 @@ A: No. Placing a single sheet in a basket takes less than a second and requires 
 A: Yes. Our basket liners work equally well inside takeout boxes, containers, and trays.
 
 **Q: What is the minimum order for custom basket liners?**
-A: Minimum order starts at 500 liners. We offer competitive pricing for orders of 5,000 and above.
+A: Online orders are $40.00 per 1,000 liners. Smaller quoted runs start at 500 liners.
 
 **Q: Are liner sheets recyclable?**
-A: Greaseproof and wax-coated liners are generally not recyclable due to the coating. Uncoated kraft options are recyclable and compostable.
+A: Greaseproof and wax-coated liners are generally not recyclable due to the coating. Uncoated kraft options can usually go in paper recycling where it is accepted.
     `,
   },
   {
@@ -606,11 +606,11 @@ Custom sizes are available for any non-standard requirement.
 
 ## Step 5: Determine Your Order Volume
 
-Order volume affects unit cost significantly. The more you order, the lower the per-sheet cost.
+Online orders are $40.00 per 1,000 sheets on our standard printed build, so the price per sheet stays the same at any quantity. Pick a run size that matches how fast you use paper.
 
-**500 sheets** — suitable for small operations, test orders, or seasonal use
-**2,000 sheets** — standard for independent restaurants
-**5,000+ sheets** — bulk pricing available, recommended for chains and high-volume operations
+**500 sheets** — quoted runs for small operations, test orders, or seasonal use
+**2,000 sheets** — a common starting point for independent restaurants
+**5,000+ sheets** — suits chains and high-volume operations
 
 ## Step 6: Plan Your Artwork
 
@@ -626,12 +626,12 @@ Our pre-press team reviews and confirms every file before production. We provide
 1. **Ordering the wrong paper for hot food** — always confirm heat tolerance before ordering
 2. **Using too small a sheet size** — err on the side of larger to avoid wrapping problems
 3. **Low-resolution artwork** — always use 300 dpi source files to avoid blurry printing
-4. **Ignoring food safety** — confirm FDA compliance for any food-contact paper
+4. **Ignoring food safety** — confirm the paper is made for direct food contact
 
 ## FAQs
 
-**Q: How do I know if my paper needs to be FDA-compliant?**
-A: If the paper comes into direct contact with food, it must be FDA-compliant. All paper products at The Wax Papers meet this standard.
+**Q: How do I know if my paper needs to be food-safe?**
+A: If the paper comes into direct contact with food, it must be food-safe. All paper products at The Wax Papers meet this standard.
 
 **Q: Can I mix sizes in one order?**
 A: Yes. Mixed-size orders can be accommodated depending on print method. Contact us for details.
@@ -655,31 +655,31 @@ A: Contact us with your food type and application. We will recommend the most su
     content: `
 ## Why Buy Custom Wax Paper Wholesale?
 
-For restaurants, delis, food trucks, and food producers that use wrapping paper every day, buying wholesale dramatically reduces the per-unit cost and simplifies procurement. Instead of running out mid-week or reordering small quantities frequently, wholesale buying means consistent supply and consistent pricing.
+For restaurants, delis, food trucks, and food producers that use wrapping paper every day, buying in larger runs simplifies procurement. Instead of running out mid-week or reordering small quantities frequently, larger runs mean consistent supply at a known price.
 
 At The Wax Papers, our wholesale program serves independent restaurants, regional chains, distributors, and food service operators across all 50 states.
 
-## Understanding Wholesale Pricing Tiers
+## How Wholesale Pricing Works
 
-Custom wax paper pricing works on a tiered volume model. The more you order, the lower the cost per sheet. Here is how the tiers typically break down:
+Online orders are $40.00 per 1,000 sheets on our standard printed build, and the same price applies to every run, so the total grows in step with quantity:
 
-| Order Volume | Cost Tier |
+| Order Volume | Price |
 |---|---|
-| 500–999 sheets | Standard rate |
-| 1,000–4,999 sheets | Volume discount |
-| 5,000–19,999 sheets | Bulk rate |
-| 20,000+ sheets | Wholesale / chain pricing |
+| 500–999 sheets | Written quote |
+| 1,000 sheets | $40.00 |
+| 5,000 sheets | $200.00 |
+| 20,000 sheets | $800.00 |
 
-For businesses ordering 5,000 sheets or more per run, significant savings are available compared to smaller orders.
+Shipping is free to the US, UK, Canada and Australia. Special sizes, materials and finishes are priced by written quote.
 
 ## What Goes Into the Price?
 
-When you request a wholesale quote for custom wax paper, several factors determine the final price:
+When your order goes beyond the standard printed build, several factors determine the quoted price:
 
 1. **Paper type** — greaseproof, wax, kraft, parchment each have different base costs
 2. **Print complexity** — single-color is cheaper than full-color CMYK
 3. **Sheet size** — larger sheets use more material
-4. **Order quantity** — higher volume = lower per-unit cost
+4. **Run size** — runs under 1,000 sheets are quoted separately
 5. **Special finishing** — foil lamination, special coatings add cost
 
 For the most accurate pricing, fill out our [Get a Free Quote](/get-quote) form with your full specifications.
@@ -709,7 +709,7 @@ Standard production at The Wax Papers runs 8–12 business days after artwork ap
 **Custom greaseproof paper** — popular for high-grease food operations
 **Custom food basket liners** — ordered in large quantities by casual dining chains
 
-All our wholesale products support full-color custom printing and are FDA-compliant for food contact.
+All our wholesale products support full-color custom printing and are food-safe for food contact.
 
 ## How to Get Started
 
@@ -717,12 +717,12 @@ All our wholesale products support full-color custom printing and are FDA-compli
 2. **Prepare your artwork** — AI, EPS, or high-resolution PDF at 300 dpi
 3. **Request a quote** — fill in our [Get a Free Quote](/get-quote) form with quantity, size, and print requirements
 4. **Approve the proof** — our team prepares a digital proof for your sign-off
-5. **Production and delivery** — your order ships from our Pennsylvania facility
+5. **Production and delivery** — your order ships free from Pennsylvania
 
 ## Frequently Asked Questions
 
 **Q: Is there a maximum order size?**
-A: No. We supply both small independent operators and large chains. For very large orders, contact us directly for the most competitive pricing.
+A: No. We supply both small independent operators and large chains. Very large orders use the same online price; contact us if you need split deliveries.
 
 **Q: Can I set up recurring orders on a schedule?**
 A: Yes. We work with many businesses on scheduled repeat orders so you always have stock without managing re-orders manually.
@@ -734,10 +734,10 @@ A: Yes. Printed samples are available on request so you can confirm quality befo
 A: Yes. Mixed product orders are common. Many restaurants order burger paper, basket liners, and deli paper in the same shipment.
 
 **Q: What payment methods are accepted?**
-A: We accept all major credit cards, ACH bank transfer, and check for wholesale accounts. Contact us to discuss payment terms for recurring large orders.
+A: Orders are paid by PayPal invoice or bank transfer invoice, which we email after you approve your free digital proof, or by cash on delivery for US addresses. You can pay by card through PayPal. No card details are taken on this website.
 
-**Q: How is wholesale pricing different from retail?**
-A: Wholesale pricing reflects the per-unit savings from printing and fulfilling larger runs. The larger your order, the more economical the per-sheet cost becomes.
+**Q: Does the price per sheet change with quantity?**
+A: No. Online orders are $40.00 per 1,000 sheets at any quantity. Quotes cover runs under 1,000 sheets and special sizes, materials or finishes.
     `,
   },
 ];

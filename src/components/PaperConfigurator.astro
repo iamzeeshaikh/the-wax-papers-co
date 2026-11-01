@@ -29,14 +29,14 @@ const materials = [
   { id: 'kraft', label: 'Kraft paper', hint: 'Natural brown', price: 0.038 },
   { id: 'pe', label: 'PE coated', hint: 'Moisture barrier', price: 0.046 },
   { id: 'butcher', label: 'Butcher paper', hint: 'Heavy-duty meat wrap', price: 0.05 },
-  { id: 'eco', label: 'Compostable', hint: 'Plastic-free coating', price: 0.055 },
+  { id: 'eco', label: 'Uncoated paper', hint: 'No wax or PE coating', price: 0.055 },
 ];
 
 const printing = [
   { id: 'none', label: 'Unprinted', hint: 'Plain sheets', price: -0.008 },
-  { id: 'one', label: '1 colour', hint: 'Single ink logo', price: 0.008 },
-  { id: 'two', label: '2 colours', hint: 'Two-ink brand print', price: 0.014 },
-  { id: 'cmyk', label: 'Full colour CMYK', hint: 'Photographic print', price: 0.022 },
+  { id: 'one', label: '1 color', hint: 'Single ink logo', price: 0.008 },
+  { id: 'two', label: '2 colors', hint: 'Two-ink brand print', price: 0.014 },
+  { id: 'cmyk', label: 'Full-color CMYK', hint: 'Photographic print', price: 0.022 },
   { id: 'pms', label: 'PMS match', hint: 'Pantone matched', price: 0.018 },
   { id: 'both', label: 'Both sides', hint: 'Printed front & back', price: 0.024 },
 ];
@@ -45,7 +45,7 @@ const treatments = [
   { id: 'foodsafe', label: 'Food-safe ink', hint: 'Direct food contact', price: 0.004 },
   { id: 'grease', label: 'Extra grease barrier', hint: 'Heavier coating', price: 0.008 },
   { id: 'microwave', label: 'Microwave safe', hint: 'Reheat friendly', price: 0.006 },
-  { id: 'compostable', label: 'Compostable certified', hint: 'Home compostable', price: 0.012 },
+  { id: 'uncoated', label: 'Uncoated stock', hint: 'No wax or PE coating', price: 0.012 },
   { id: 'perforated', label: 'Perforated', hint: 'Tear-off sheets', price: 0.008 },
   { id: 'diecut', label: 'Die-cut shape', hint: 'Custom outline', price: 0.02 },
 ];
@@ -63,8 +63,8 @@ const quantities = [1000, 2500, 5000, 10000, 25000, 50000, 100000];
 
 const assurances = [
   'Free artwork & print setup',
-  'Food-safe, FDA-compliant stock',
-  'Low minimums from 1,000 sheets',
+  'Food-safe stock',
+  'Online runs of 1,000 sheets',
   'Nationwide delivery',
 ];
 ---
@@ -73,7 +73,7 @@ const assurances = [
   <div class="container">
     <div class="cfg-head">
       <span class="cfg-eyebrow">Design your own</span>
-      <h2 id={`${id}-heading`}>Design Your Custom {productName}</h2>
+      <h2 id={`${id}-heading`}>Design Your Custom {productName.replace(/^Custom /, "")}</h2>
       <p>
         Pick your size, material, printing and quantity, then send the spec straight to our
         production team. We reply with a written price for anything beyond the standard build.
@@ -198,7 +198,7 @@ const assurances = [
             </div>
             <div class="cfg-field">
               <label for={`${id}-phone`}>Phone</label>
-              <input type="tel" id={`${id}-phone`} name="phone" autocomplete="tel" placeholder="(555) 000-0000" />
+              <input type="tel" id={`${id}-phone`} name="phone" autocomplete="tel" placeholder="Phone number" />
             </div>
             <div class="cfg-field">
               <label for={`${id}-company`}>Business name</label>
