@@ -114,8 +114,8 @@ const faqs = [
           <span>Products</span>
         </div>
         <div class="mosaic-chip chip-b">
-          <strong>$40</strong>
-          <span>Per 1,000 sheets</span>
+          <strong>4.8 ★</strong>
+          <span>Rated</span>
         </div>
       </div>
     </div>
@@ -169,6 +169,10 @@ const faqs = [
               <span class="mag-cat">{p.category}</span>
               <h3 class="mag-title">{p.title}</h3>
               {i < 2 && <p class="mag-desc">{p.intro.slice(0, 100)}…</p>}
+              <div class="mag-rating">
+                <span class="stars" aria-label={`${p.ratingValue} stars`}>{'★'.repeat(Math.floor(p.ratingValue))}{'☆'.repeat(5-Math.floor(p.ratingValue))}</span>
+                <span>{p.ratingValue}</span>
+              </div>
             </div>
           </a>
         ))}

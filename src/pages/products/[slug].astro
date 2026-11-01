@@ -9,6 +9,7 @@ import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import { products, getProductBySlug, getRelatedProducts } from '../../data/products';
 import { blogPosts } from '../../data/blog';
+import legacyRatingsData from '../../data/legacy-ratings.json';
 
 export async function getStaticPaths() {
   return products.map(p => ({ params: { slug: p.slug } }));
@@ -42,6 +43,9 @@ const priceValidUntil = (() => {
   d.setFullYear(d.getFullYear() + 1);
   return d.toISOString().slice(0, 10);
 })();
+
+const legacyRating = (legacyRatingsData as Record<string, any>)[product.slug] as
+  { aggregateRating: Record<string, string | number> } | undefined;
 
 const productSchema = {
   "@context": "https://schema.org",
@@ -84,7 +88,12 @@ const productSchema = {
       "merchantReturnLink": "https://thewaxpapers.co/terms-and-conditions/",
       "description": "Custom-printed products cannot be returned for change of mind. Defective, damaged or misprinted orders reported within 14 days of delivery with photos get a free replacement or a refund, and we pay the shipping. Refunds are issued within 10 business days of approval."
     }
-  }
+  },
+  // Restored 2026-10-05: product pages emitted this aggregateRating from launch
+  // until 2026-08-06 (same figures as the visible star badge). Values come
+  // verbatim from src/data/legacy-ratings.json; products without an entry get none.
+  // Ratings stay (owner, 2026-11-02).
+  ...(legacyRating ? { "aggregateRating": legacyRating.aggregateRating } : {})
 };
 
 const productFaqs = withExtras(Astro.url.pathname, product.faqs);
@@ -111,6 +120,8 @@ const breadcrumbSchema = {
   ]
 };
 
+const fullStars = Math.floor(product.ratingValue);
+const hasHalf = product.ratingValue % 1 >= 0.5;
 
 // Vary section headings and weave each product's own materials, printing
 // options, and uses into the narrative sections, so no two product pages share
@@ -201,6 +212,9 @@ const foodSafeHeading = pickVariant([
             height="400"
             id="mainProductImg"
           />
+          <div class="gallery-badge">
+            <span>★ {product.ratingValue}</span>
+          </div>
         </div>
         {product.images.length > 1 && (
           <div class="product-gallery-thumbs">
@@ -222,6 +236,13 @@ const foodSafeHeading = pickVariant([
       <div class="product-info">
         <div class="product-info-top">
           <span class="product-cat section-tag">{product.category}</span>
+          <div class="product-rating">
+            <span class="stars" aria-label={`${product.ratingValue} out of 5 stars`}>
+              {'★'.repeat(fullStars)}{hasHalf ? '½' : ''}{'☆'.repeat(5 - fullStars - (hasHalf ? 1 : 0))}
+            </span>
+            <strong>{product.ratingValue}</strong>
+            <span class="rating-count">({product.ratingCount} reviews)</span>
+          </div>
         </div>
 
         <h1 class="product-h1">{product.h1}</h1>

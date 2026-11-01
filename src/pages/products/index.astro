@@ -140,6 +140,10 @@ const breadcrumbSchema = {
                   <div class="product-card-body">
                     <div class="product-card-top">
                       <span class="product-cat">{product.category}</span>
+                      <div class="product-card-rating">
+                        <span class="stars" aria-label={`${product.ratingValue} stars`}>{'★'.repeat(Math.floor(product.ratingValue))}</span>
+                        <span>{product.ratingValue}</span>
+                      </div>
                     </div>
                     <h3 class="product-card-title">{product.title}</h3>
                     <p class="product-card-desc">{product.intro.slice(0, 88)}…</p>
