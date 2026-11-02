@@ -1,0 +1,83 @@
+---
+/**
+ * Payment logos and checkout seals. Every line here is true for this site:
+ * orders are paid by PayPal invoice (PayPal balance or a card through PayPal),
+ * every order gets a free digital proof, and shipping is free to the US, UK,
+ * Canada and Australia (SHIP_COUNTRIES in src/lib/order.mjs). We never hold
+ * card details; PayPal takes the payment.
+ *
+ * tone="light" sits on white/cream (product order box), tone="dark" sits on the
+ * green hero and the footer. seals={false} shows the logo row only.
+ */
+interface Props { tone?: 'light' | 'dark'; seals?: boolean; heading?: string; class?: string }
+const { tone = 'light', seals = true, heading, class: extra = '' } = Astro.props;
+
+const cards = [
+  { src: '/badges/visa.svg', alt: 'Visa' },
+  { src: '/badges/mastercard.svg', alt: 'Mastercard' },
+  { src: '/badges/amex.svg', alt: 'American Express' },
+  { src: '/badges/discover.svg', alt: 'Discover' },
+  { src: '/badges/applepay.svg', alt: 'Apple Pay' },
+  { src: '/badges/googlepay.svg', alt: 'Google Pay' },
+];
+---
+
+<div class={`twp-pay twp-pay--${tone} ${extra}`.trim()}>
+  {heading && <p class="twp-pay-heading">{heading}</p>}
+  <div class="twp-pay-row">
+    <span class="twp-pay-pp">
+      <img src="/badges/paypal.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />
+      <span>We accept <b>PayPal</b></span>
+    </span>
+    <span class="twp-pay-cards">
+      <span class="twp-pay-logos">
+        {cards.map((c) => <img src={c.src} alt={c.alt} width="40" height="25" loading="lazy" decoding="async" />)}
+      </span>
+      <span class="twp-pay-sub">Pay by card via PayPal</span>
+    </span>
+  </div>
+  {seals && (
+    <ul class="twp-seals">
+      <li>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+        SSL Secure Checkout
+      </li>
+      <li>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+        Free Digital Proof
+      </li>
+      <li>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        Free Shipping US, UK, CA &amp; AU
+      </li>
+    </ul>
+  )}
+</div>
+
+<style>
+  .twp-pay { font-family: var(--font-sans); font-size: 0.84rem; line-height: 1.4; min-width: 0; }
+  .twp-pay-heading { margin: 0 0 0.55rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-kraft); }
+  .twp-pay-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem 0.9rem; }
+  .twp-pay-pp, .twp-pay-cards { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.5rem; min-width: 0; }
+  .twp-pay-pp img { display: block; width: 18px; height: 18px; }
+  .twp-pay-logos { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; }
+  .twp-pay-logos img { display: block; width: 40px; height: 25px; }
+  .twp-pay-sub { font-size: 0.8rem; }
+  .twp-seals { list-style: none; margin: 0.75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; }
+  .twp-seals li { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; font-weight: 600; }
+  .twp-seals svg { flex-shrink: 0; }
+
+  .twp-pay--light { color: var(--color-charcoal); }
+  .twp-pay--light .twp-pay-pp b { color: #003087; }
+  .twp-pay--light .twp-pay-sub { color: rgba(0,0,0,0.62); }
+  .twp-pay--light .twp-seals li { color: var(--color-copper-dark); }
+  .twp-pay--light .twp-seals svg { color: var(--color-copper); }
+
+  /* Dark backgrounds: PayPal mark sits on a small white tile so it stays legible. */
+  .twp-pay--dark { color: rgba(255,255,255,0.85); }
+  .twp-pay--dark .twp-pay-pp img { box-sizing: content-box; padding: 3px; background: #fff; border-radius: 5px; }
+  .twp-pay--dark .twp-pay-pp b { color: #fff; }
+  .twp-pay--dark .twp-pay-sub { color: rgba(255,255,255,0.7); }
+  .twp-pay--dark .twp-seals li { color: rgba(255,255,255,0.85); }
+  .twp-pay--dark .twp-seals svg { color: var(--color-kraft); }
+</style>

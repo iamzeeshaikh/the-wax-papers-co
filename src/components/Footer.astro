@@ -1,6 +1,7 @@
 ---
 import { products } from '../data/products';
 import { blogPosts } from '../data/blog';
+import PayBadges from './PayBadges.astro';
 const productLinks = products.slice(0, 12);
 const recentPosts = blogPosts.slice(0, 4);
 ---
@@ -117,6 +118,12 @@ const recentPosts = blogPosts.slice(0, 4);
     </div>
   </div>
 
+  <div class="footer-pay">
+    <div class="container">
+      <PayBadges tone="dark" seals={false} heading="We Accept" />
+    </div>
+  </div>
+
   <div class="footer-bottom">
     <div class="container footer-bottom-inner">
       <p>&copy; {new Date().getFullYear()} The Wax Papers. All rights reserved. Custom food papers supplier — Bensalem, Pennsylvania, USA.</p>
@@ -187,6 +194,8 @@ const recentPosts = blogPosts.slice(0, 4);
   .footer-badges { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1.5rem; }
   .footer-badge { display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; color: rgba(255,255,255,0.7); }
   .badge-icon { color: var(--color-copper-light); font-weight: 700; }
+
+  .footer-pay { border-top: 1px solid rgba(255,255,255,0.1); padding: 1.25rem 0; }
 
   .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding: 1.25rem 0; }
   .footer-bottom-inner {

@@ -4,7 +4,7 @@
   document.querySelectorAll('[data-twp-order]').forEach(function (f) {
     var sel = f.querySelector('select'), out = f.querySelector('[data-total]');
     var pack = Number(f.dataset.pack);
-    sel.addEventListener('change', function () { out.textContent = '$' + (Number(sel.value) * pack).toFixed(2); });
+    if (out) sel.addEventListener('change', function () { out.textContent = '$' + (Number(sel.value) * pack).toFixed(2); });
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var cart = [];
