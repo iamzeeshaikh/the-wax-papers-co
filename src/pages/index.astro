@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import PayBadges from '../components/PayBadges.astro';
+import PaperConfigurator from '../components/PaperConfigurator.astro';
 import { products } from '../data/products';
 
 const featured = products.slice(0, 9);
@@ -29,6 +30,8 @@ const faqs = [
   { q: "Can I print full-color on the papers?", a: "Yes. We offer single-color, 2–4 color flexo, full-color CMYK, and all-over pattern printing on every product." },
   { q: "Do you ship across all 50 states?", a: "Yes. We ship nationwide from Bensalem, Pennsylvania with free shipping to all 50 states, the UK, Canada and Australia." },
   { q: "What happens if my order arrives damaged or misprinted?", a: "Tell us within 14 days of delivery and send photos. We send a free replacement or give you a refund, and we pay the shipping. Refunds are issued within 10 business days of approval. Because every order is printed to your artwork, we cannot take change-of-mind returns." },
+  { q: "What kind of custom wax paper do restaurants order most?", a: "Basket and tray liners come first, then burger and sandwich wraps for takeout. Many restaurants order one liner size and one wrap size with the same artwork so the brand looks the same at the table and in the bag." },
+  { q: "Should a restaurant choose wax paper or greaseproof paper?", a: "Use waxed sheets for cold sandwiches, deli meats and cheese. Pick greaseproof stock for hot, oily food such as fries, fried chicken and burgers, because it keeps grease from soaking through to the basket or the customer's hands." },
   { q: "Can I get samples before ordering?", a: "Yes. Sample packs are available on request so you can review quality before placing a full order." },
 ];
 ---
@@ -186,6 +189,8 @@ const faqs = [
     </div>
   </section>
 
+  <PaperConfigurator productName="Custom Wax Paper" id="home-configurator" />
+
   <!-- ═══════════════════════════════════════════
        WHY CHOOSE US — icon stat cards
   ═══════════════════════════════════════════ -->
@@ -301,6 +306,50 @@ const faqs = [
             ))}
           </div>
           <a href="/get-quote/" class="btn btn-primary" style="margin-top:1.75rem">Get Printing Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       RESTAURANTS — what restaurants order (2026-11)
+  ═══════════════════════════════════════════ -->
+  <section class="section split-feature-section restaurant-section" aria-labelledby="restaurant-heading">
+    <div class="container">
+      <div class="split-feature">
+        <div class="sf-content reveal">
+          <span class="section-tag">For Restaurants</span>
+          <h2 id="restaurant-heading">Custom Wax Paper for Restaurants</h2>
+          <p>
+            Most restaurants use wax paper in three places. It lines baskets and trays, it wraps burgers and sandwiches for takeout, and it separates portions in the kitchen. A printed sheet does all three jobs and puts your logo in front of the guest every time. We print custom wax paper for restaurants of every size, from a single taco window to a group with a dozen locations, cut to the sheet sizes your baskets and wraps already use.
+          </p>
+          <p>
+            Choose the paper by the food it touches. Waxed sheets suit cold sandwiches and deli counters, and greaseproof stock holds up better under hot, oily food such as fries and smash burgers. If burgers are your best seller, our <a href="/products/custom-burger-papers/">custom printed burger wrapping papers</a> come in standard wrap sizes that fold cleanly around a bun.
+          </p>
+          <div class="print-opts">
+            {[
+              { label: "Basket and Tray Liners", note: "Sized to the baskets you already use" },
+              { label: "Burger and Sandwich Wraps", note: "Fold tight and hold heat for takeout" },
+              { label: "Deli and Portion Sheets", note: "Interleave patties, cheese and cold cuts" },
+              { label: "Seasonal or Menu Prints", note: "Change the artwork on your next order" },
+            ].map(o => (
+              <div class="print-opt">
+                <span class="print-tick" aria-hidden="true">✓</span>
+                <div><strong>{o.label}</strong><span class="print-note"> — {o.note}</span></div>
+              </div>
+            ))}
+          </div>
+          <a href="#home-configurator" class="btn btn-primary" style="margin-top:1.75rem">Design Your Custom Wax Paper</a>
+        </div>
+        <div class="sf-images reveal">
+          <div class="sf-img-main">
+            <img src="/images/products/custom-burger-paper/burger wrapping paper-PBEE-2-700.webp"
+                 alt="Custom printed burger wrapping paper for a restaurant" loading="lazy" decoding="async" width="600" height="440" />
+          </div>
+          <div class="sf-img-float">
+            <img src="/images/products/custom-deli-paper/Deli paper-PBEE-2-400.webp"
+                 alt="Custom printed deli paper sheets with restaurant branding" loading="lazy" decoding="async" width="290" height="230" />
+          </div>
         </div>
       </div>
     </div>
@@ -756,6 +805,8 @@ const faqs = [
 
 /* ── SPLIT FEATURE ── */
 .split-feature-section { background: var(--color-bg); }
+.restaurant-section { background: var(--color-white); }
+.restaurant-section .sf-content p + p { margin-top: 1rem; }
 .split-feature { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
 @media (max-width: 900px) { .split-feature { grid-template-columns: 1fr; gap: 2.5rem; } }
 
