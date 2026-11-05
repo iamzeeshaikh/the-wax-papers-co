@@ -6,9 +6,9 @@ const currentPath = Astro.url.pathname;
 
 const navLinks = [
   { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/about/', label: 'About' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/contact/', label: 'Contact' },
 ];
 
 const navRegions = ['Northeast', 'Midwest', 'South', 'West'] as const;
@@ -85,7 +85,7 @@ const locationsByRegion = navRegions
             <div class="mega-inner">
               <div class="mega-header">
                 <strong>All Custom Food Papers</strong>
-                <a href="/products" class="mega-view-all">View All 25 Products →</a>
+                <a href="/products/" class="mega-view-all">View All 25 Products →</a>
               </div>
               <ul class="mega-grid">
                 {products.map(p => (
@@ -116,7 +116,7 @@ const locationsByRegion = navRegions
             <div class="mega-inner">
               <div class="mega-header">
                 <strong>Custom Food Papers by City — USA</strong>
-                <a href="/locations" class="mega-view-all">View All Locations →</a>
+                <a href="/locations/" class="mega-view-all">View All Locations →</a>
               </div>
               <div class="mega-loc-grid">
                 {locationsByRegion.map(group => (
