@@ -112,7 +112,7 @@ import { products } from '../data/products';
               <label class="form-label" for="artwork">Upload Artwork (optional)</label>
               <div class="file-upload-area">
                 <input class="form-control file-input" type="file" id="artwork" name="artwork" accept=".ai,.eps,.pdf,.png,.jpg,.svg" aria-describedby="artwork-hint" />
-                <p id="artwork-hint" class="form-hint">Accepted formats: AI, EPS, PDF, PNG, JPG. Max 20MB. You can also send artwork by email after submitting.</p>
+                <p id="artwork-hint" class="form-hint">Accepted formats: AI, EPS, PDF, PNG, JPG. Max 3 MB. Larger files can be emailed after submitting.</p>
               </div>
             </div>
 
@@ -237,6 +237,25 @@ import { products } from '../data/products';
       const fd = new FormData(form);
       const payload: Record<string, string> = {};
       fd.forEach((val, key) => { if (typeof val === 'string') payload[key] = val; });
+
+      // Send the artwork itself, not just its name. Vercel caps a request near
+      // 4.5 MB, so a bigger file is named in the message for a follow-up email.
+      const artworkFile = (document.getElementById('artwork') as HTMLInputElement)?.files?.[0];
+      if (artworkFile) {
+        if (artworkFile.size <= 3.3 * 1024 * 1024) {
+          payload.artwork = await new Promise<string>((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(String(reader.result).split(',')[1] ?? '');
+            reader.onerror = reject;
+            reader.readAsDataURL(artworkFile);
+          });
+          payload.artworkName = artworkFile.name;
+          payload.artworkType = artworkFile.type;
+        } else {
+          payload.message = `${payload.message || ''}\n\n[Artwork selected but too large to attach: ${artworkFile.name}, ${(artworkFile.size / 1048576).toFixed(1)} MB. Ask the customer to email it.]`.trim();
+        }
+      }
+
       const res = await fetch('/api/quote', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

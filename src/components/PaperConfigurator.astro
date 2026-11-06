@@ -817,7 +817,9 @@ const assurances = [
       payload.printing = labelFor('printing') || 'Not selected';
 
       const artwork = fileInput?.files?.[0];
-      if (artwork) {
+      if (artwork && artwork.size > 3.3 * 1024 * 1024) {
+        payload.message += `\n\n[Artwork selected but too large to attach: ${artwork.name}, ${(artwork.size / 1048576).toFixed(1)} MB. Ask the customer to email it.]`;
+      } else if (artwork) {
         try {
           payload.artwork = await new Promise<string>((resolve, reject) => {
             const reader = new FileReader();

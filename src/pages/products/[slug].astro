@@ -354,7 +354,7 @@ const foodSafeHeading = pickVariant([
               <label class="iq-label" for="iq-artwork">Upload Artwork <span class="iq-optional">(optional)</span></label>
               <div class="iq-file-wrap">
                 <input class="iq-file-input" type="file" id="iq-artwork" name="artwork" accept=".ai,.eps,.pdf,.png,.jpg,.svg" aria-describedby="iq-artwork-hint" />
-                <p id="iq-artwork-hint" class="iq-hint">AI, EPS, PDF, PNG, JPG · Max 20MB · You can also email artwork after submitting</p>
+                <p id="iq-artwork-hint" class="iq-hint">AI, EPS, PDF, PNG, JPG · Max 3 MB · Larger files can be emailed after submitting</p>
               </div>
             </div>
 
@@ -1009,7 +1009,9 @@ const foodSafeHeading = pickVariant([
 
       // Encode artwork as base64 if provided
       const artworkFile = (document.getElementById('iq-artwork') as HTMLInputElement)?.files?.[0];
-      if (artworkFile) {
+      if (artworkFile && artworkFile.size > 3.3 * 1024 * 1024) {
+        payload.message = `${payload.message || ''}\n\n[Artwork selected but too large to attach: ${artworkFile.name}, ${(artworkFile.size / 1048576).toFixed(1)} MB. Ask the customer to email it.]`.trim();
+      } else if (artworkFile) {
         const base64 = await new Promise<string>((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = () => resolve((reader.result as string).split(',')[1]);
