@@ -94,7 +94,7 @@ A: Wax-coated paper is generally not recyclable due to the coating. Uncoated gre
 A: Standard production at The Wax Papers takes 8–12 business days after artwork approval.
 
 **Q: What is the minimum order for custom wax paper?**
-A: Online orders are $40.00 per 1,000 sheets with free shipping to the US, UK, Canada and Australia. Smaller quoted runs start at 500 sheets.
+A: The minimum order is 1,000 sheets, starting from $0.04 per sheet, with free shipping to the US, UK, Canada and Australia.
     `,
   },
   {
@@ -269,8 +269,8 @@ A: In most cases, yes. A good quality greaseproof food paper handles most food t
 **Q: What is the most cost-effective wrapping paper for a new restaurant?**
 A: Custom deli paper or food paper in a single logo print offers the best value. As order volume grows, full-color printing becomes more cost-effective.
 
-**Q: Do you supply startup restaurants with low minimum orders?**
-A: Yes. Online orders are $40.00 per 1,000 sheets, and quoted runs start at 500 sheets, which is accessible for new restaurants just launching their branding.
+**Q: What is the minimum order for a startup restaurant?**
+A: The minimum order is 1,000 sheets, starting from $0.04 per sheet, which suits new restaurants just launching their branding.
     `,
   },
   {
@@ -346,7 +346,7 @@ Keeping a consistent design across all packaging formats creates a cohesive visu
 ## FAQs
 
 **Q: How much does custom burger paper cost?**
-A: Online orders are $40.00 per 1,000 sheets on our standard printed build, with free shipping to the US, UK, Canada and Australia. Special sizes, materials and finishes are priced by quote.
+A: Online prices start from $0.04 per sheet on our standard printed build, with a minimum order of 1,000 sheets and free shipping to the US, UK, Canada and Australia. Special sizes, materials and finishes are priced by quote.
 
 **Q: Can I order burger paper without full-color printing to save cost?**
 A: Yes. Single-color logo printing is available at a lower cost than full-color and still delivers strong brand presence.
@@ -538,7 +538,7 @@ A: No. Placing a single sheet in a basket takes less than a second and requires 
 A: Yes. Our basket liners work equally well inside takeout boxes, containers, and trays.
 
 **Q: What is the minimum order for custom basket liners?**
-A: Online orders are $40.00 per 1,000 liners. Smaller quoted runs start at 500 liners.
+A: The minimum order is 1,000 liners, starting from $0.04 per liner.
 
 **Q: Are liner sheets recyclable?**
 A: Greaseproof and wax-coated liners are generally not recyclable due to the coating. Uncoated kraft options can usually go in paper recycling where it is accepted.
@@ -606,9 +606,9 @@ Custom sizes are available for any non-standard requirement.
 
 ## Step 5: Determine Your Order Volume
 
-Online orders are $40.00 per 1,000 sheets on our standard printed build, so the price per sheet stays the same at any quantity. Pick a run size that matches how fast you use paper.
+Online prices start from $0.04 per sheet on our standard printed build, and the minimum order is 1,000 sheets. Pick a quantity that matches how fast you use paper.
 
-**500 sheets** — quoted runs for small operations, test orders, or seasonal use
+**1,000 sheets** — the minimum order, for small operations, test orders, or seasonal use
 **2,000 sheets** — a common starting point for independent restaurants
 **5,000+ sheets** — suits chains and high-volume operations
 
@@ -661,14 +661,7 @@ At The Wax Papers, our wholesale program serves independent restaurants, regiona
 
 ## How Wholesale Pricing Works
 
-Online orders are $40.00 per 1,000 sheets on our standard printed build, and the same price applies to every run, so the total grows in step with quantity:
-
-| Order Volume | Price |
-|---|---|
-| 500–999 sheets | Quote |
-| 1,000 sheets | $40.00 |
-| 5,000 sheets | $200.00 |
-| 20,000 sheets | $800.00 |
+Online prices start from $0.04 per sheet on our standard printed build, with a minimum order (MOQ) of 1,000 sheets and up to 50,000 sheets per product online. Larger or custom runs are quoted per job.
 
 Shipping is free to the US, UK, Canada and Australia. Special sizes, materials and finishes are priced by quote.
 
@@ -679,7 +672,7 @@ When your order goes beyond the standard printed build, several factors determin
 1. **Paper type** — greaseproof, wax, kraft, parchment each have different base costs
 2. **Print complexity** — single-color is cheaper than full-color CMYK
 3. **Sheet size** — larger sheets use more material
-4. **Run size** — runs under 1,000 sheets are quoted separately
+4. **Run size** — the minimum order is 1,000 sheets
 5. **Special finishing** — foil lamination, special coatings add cost
 
 For the most accurate pricing, fill out our [Get a Free Quote](/get-quote) form with your full specifications.
@@ -736,8 +729,8 @@ A: Yes. Mixed product orders are common. Many restaurants order burger paper, ba
 **Q: What payment methods are accepted?**
 A: Orders are paid by PayPal invoice or bank transfer invoice, which we email after you approve your free digital proof, or by cash on delivery for US addresses. You can pay by card through PayPal. No card details are taken on this website.
 
-**Q: Does the price per sheet change with quantity?**
-A: No. Online orders are $40.00 per 1,000 sheets at any quantity. Quotes cover runs under 1,000 sheets and special sizes, materials or finishes.
+**Q: What does custom wax paper cost per sheet?**
+A: Online prices start from $0.04 per sheet, with a minimum order of 1,000 sheets. Quotes cover special sizes, materials or finishes.
     `,
   },
 ];

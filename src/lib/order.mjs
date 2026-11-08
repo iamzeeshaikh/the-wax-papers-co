@@ -2,8 +2,8 @@
 // sells: the product-page order box, the Product Offer JSON-LD, the Merchant feed, the
 // checkout and api/order.js (which imports this file too, so it is plain JS).
 //
-// Owner's decisions, 2026-10-27: every product sells online in runs of 1,000 sheets for
-// $40.00 on the standard printed build, free shipping to the US, UK, Canada and Australia
+// Owner's decisions, 2026-10-27: every product sells online from a 1,000-sheet minimum, priced
+// $40.00 per 1,000 ($0.04 per sheet) on the standard printed build, free shipping to the US, UK, Canada and Australia
 // (owner 2026-10-27: "USA, UK, CA, AUS sab men"), paid by
 // PayPal invoice, bank transfer invoice, or cash on delivery. Smaller runs (from 500
 // sheets), special sizes, materials and finishes still go through the quote form.

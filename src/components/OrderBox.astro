@@ -38,7 +38,7 @@ const [unit, units] = UNITS[slug] ?? ['sheet', 'sheets'];
   <input type="hidden" name="add" value={slug} />
   <button type="submit" class="btn btn-primary twp-ob-btn">Add to order</button>
   <PayBadges tone="light" class="twp-ob-pay" />
-  <p class="twp-ob-note">{PAYMENT_LINE} The price covers our standard printed build. Smaller runs, special sizes, materials and finishes are priced by quote.</p>
+  <p class="twp-ob-note">{PAYMENT_LINE} Minimum order {(PACK_QTY).toLocaleString('en-US')} {units}. The price covers our standard printed build; special sizes, materials and finishes are priced by quote.</p>
 </form>
 <script src="/twp-order.js" defer></script>
 

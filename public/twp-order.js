@@ -1,4 +1,4 @@
-// Order box on product pages: quantity in runs of 1,000, live total, "Add to order" -> /checkout/.
+// Order box on product pages: quantity from the 1,000-sheet minimum, live total, "Add to order" -> /checkout/.
 (function () {
   var KEY = 'twp-cart';
   document.querySelectorAll('[data-twp-order]').forEach(function (f) {

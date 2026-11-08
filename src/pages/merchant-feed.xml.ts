@@ -15,7 +15,7 @@ export const GET: APIRoute = () => {
     return `  <item>
     <g:id>TWP-${x(p.slug)}</g:id>
     <title>${x(`${p.title} - ${PACK_QTY.toLocaleString('en-US')} Custom Printed Sheets`)}</title>
-    <description>${x(`${p.metaDescription} Sold in runs of ${PACK_QTY.toLocaleString('en-US')} sheets on our standard printed build, after a free digital proof.`)}</description>
+    <description>${x(`${p.metaDescription} Minimum order ${PACK_QTY.toLocaleString('en-US')} sheets on our standard printed build, after a free digital proof.`)}</description>
     <link>${SITE}/products/${x(p.slug)}/</link>
     <g:image_link>${x(imgs[0])}</g:image_link>${imgs.slice(1).map((u) => `\n    <g:additional_image_link>${x(u)}</g:additional_image_link>`).join('')}
     <g:availability>in_stock</g:availability>

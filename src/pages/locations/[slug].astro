@@ -68,7 +68,7 @@ const deliveryHeading = pick([
 const firstFaqQ = `Do you deliver custom food papers to ${loc.city}?`;
 const faqs = [
   { q: firstFaqQ, a: loc.faqCityAnswer },
-  { q: `What's the minimum order for ${loc.city} businesses?`, a: `Online orders are $40.00 per 1,000 sheets, and quoted runs start at 500 sheets, which keeps custom printing accessible for independent ${loc.city} spots and small kitchens — not just large groups. There are no hidden setup fees on standard orders.` },
+  { q: `What's the minimum order for ${loc.city} businesses?`, a: `The minimum order is 1,000 sheets, starting from $0.04 per sheet, which keeps custom printing accessible for independent ${loc.city} spots and small kitchens — not just large groups. There are no hidden setup fees on standard orders.` },
   { q: `Can I print my logo and brand colors on the paper?`, a: `Absolutely. Every order is printed to your artwork — logo, brand colors, or a full-sheet design — using food-safe inks. We send a free digital proof for approval before anything goes to print.` },
   { q: `Are your food papers safe for direct food contact?`, a: `Yes. All our papers are made from food-safe, grease-resistant materials, printed with food-grade inks suitable for direct contact with hot and cold food.` },
   { q: `What paper types can ${loc.city} kitchens choose from?`, a: `You can choose greaseproof, kraft, deli, burger, sandwich, and butcher papers, plus tissue and liners — matched to your food and format. Ask us to recommend the right stock for your menu.` },
@@ -165,7 +165,7 @@ const breadcrumbSchema = {
           <li><span aria-hidden="true">✓</span> Printed to your logo &amp; brand colors</li>
           <li><span aria-hidden="true">✓</span> Food-safe, grease-resistant papers</li>
           <li><span aria-hidden="true">✓</span> Delivered across {loc.city}</li>
-          <li><span aria-hidden="true">✓</span> Free digital proof · low minimums</li>
+          <li><span aria-hidden="true">✓</span> Free digital proof · MOQ 1,000 sheets</li>
         </ul>
       </div>
     </div>
@@ -179,7 +179,7 @@ const breadcrumbSchema = {
         The Wax Papers prints custom, food-safe wrapping papers for restaurants, takeout counters, cafes and street-food traders across {loc.city} and {loc.state}. Every sheet is produced to your artwork with food-grade inks, so your branding travels with the food from the counter to the customer. {answerLine.pre}<a href={WL[0].href} class="prose-link">{WL[0].text}</a>{answerLine.post}
       </p>
       <p class="loc-keyfacts">
-        <strong>Key facts:</strong> Order online at $40.00 per 1,000 sheets · Quoted runs from 500 sheets · Printed to your design · Free digital proof · Free shipping throughout {loc.city}.
+        <strong>Key facts:</strong> Order online starting from $0.04 per sheet · Minimum order 1,000 sheets · Printed to your design · Free digital proof · Free shipping throughout {loc.city}.
       </p>
     </div>
   </section>
@@ -294,10 +294,10 @@ const breadcrumbSchema = {
         <span class="section-tag">Why Us</span>
         <h2>{whyHeading}</h2>
         <p>
-          Big-brand polish shouldn’t need a big-brand budget. We print to order with food-safe inks, keep minimums low, and store your artwork so reorders match every time — the practical support a busy {loc.city} kitchen actually needs.
+          Big-brand polish shouldn’t need a big-brand budget. We print to order with food-safe inks, keep the minimum order at 1,000 sheets, and store your artwork so reorders match every time — the practical support a busy {loc.city} kitchen actually needs.
         </p>
         <ul class="loc-why-list">
-          <li>✓ Low 500-sheet minimums for independents</li>
+          <li>✓ A 1,000-sheet minimum order for independents</li>
           <li>✓ Free digital proof before every print run</li>
           <li>✓ Consistent branding across multiple sites</li>
           <li>✓ Grease-resistant stocks for real service conditions</li>

@@ -12,7 +12,7 @@ import { PACK_QTY, PACK_PRICE, MAX_PACKS, SHIP_LINE, SHIP_COUNTRIES, COD_COUNTRI
 
 const cfg = { catalog, pack: PACK_PRICE, qty: PACK_QTY, max: MAX_PACKS, cod: COD_COUNTRIES };
 const title = 'Checkout | The Wax Papers';
-const description = `Order custom printed food papers online: ${PACK_QTY.toLocaleString('en-US')} sheets for ${money(PACK_PRICE)} per product with free shipping to the US, UK, Canada and Australia. Pay by invoice after you approve your free proof.`;
+const description = `Order custom printed food papers online, starting from ${money(PACK_PRICE / PACK_QTY)} per sheet with a minimum order of ${PACK_QTY.toLocaleString('en-US')} and free shipping to the US, UK, Canada and Australia. Pay by invoice after you approve your free proof.`;
 ---
 
 <BaseLayout title={title} description={description} noindex={true}>
