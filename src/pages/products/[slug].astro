@@ -4,7 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { imgFull, imgThumb, imgSrcset } from '../../lib/img';
 import PaperConfigurator from '../../components/PaperConfigurator.astro';
 import OrderBox from '../../components/OrderBox.astro';
-import { PACK_QTY, UNIT_PRICE_TEXT, unitFor, HANDLING_DAYS, SHIP_COUNTRIES } from '../../lib/order.mjs';
+import { PACK_QTY, PACK_PRICE_TEXT, HANDLING_DAYS, SHIP_COUNTRIES } from '../../lib/order.mjs';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import { products, getProductBySlug, getRelatedProducts } from '../../data/products';
@@ -29,11 +29,11 @@ const schemaImages = [product.heroImage, ...product.images]
   .map(img => encodeURI(`https://thewaxpapers.co${img}`));
 
 /*
- * The per-unit "Starting from" price from src/lib/order.mjs ($0.04 per sheet; owner
- * 2026-11-09: Google only ever sees the per-unit price, never the 1,000-sheet total). The order box in the hero, the checkout,
+ * The online pack price from src/lib/order.mjs (owner 2026-10-27: 1,000 sheets for
+ * $40.00 on the standard printed build). The order box in the hero, the checkout,
  * api/order.js and /merchant-feed.xml read the same constant, so the JSON-LD price,
  * the visible price, the Merchant listing and the order can never drift apart.
- * eligibleQuantity.minValue is the minimum order (1,000).
+ * eligibleQuantity says the price is for 1,000 sheets.
  */
 const PRICE_CURRENCY = 'USD';
 
@@ -65,8 +65,8 @@ const productSchema = {
     "@type": "Offer",
     "url": canonicalUrl,
     "priceCurrency": PRICE_CURRENCY,
-    "price": UNIT_PRICE_TEXT,
-    "eligibleQuantity": { "@type": "QuantitativeValue", "minValue": PACK_QTY, "unitCode": "C62", "unitText": unitFor(product.slug) },
+    "price": PACK_PRICE_TEXT,
+    "eligibleQuantity": { "@type": "QuantitativeValue", "value": PACK_QTY, "unitCode": "C62" },
     "priceValidUntil": priceValidUntil,
     "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition",

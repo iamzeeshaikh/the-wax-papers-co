@@ -14,13 +14,6 @@ export const MAX_PACKS = 50
 export const CURRENCY = 'USD'
 export const money = (n) => `$${Number(n).toFixed(2)}`
 export const PACK_PRICE_TEXT = PACK_PRICE.toFixed(2)
-// Owner 2026-11-09: every price Google sees (JSON-LD Offer, Merchant feed) is the per-unit
-// "Starting from" price, never the 1,000-sheet total. Billing still uses qty x PACK_PRICE / PACK_QTY.
-export const UNIT_PRICE = PACK_PRICE / PACK_QTY
-export const UNIT_PRICE_TEXT = UNIT_PRICE.toFixed(2)
-/** Singular unit a product is sold by (same map as the order box). */
-export const UNIT_BY_SLUG = { 'coffee-sleeves': 'sleeve', 'table-tents': 'table tent', 'custom-food-basket-liners': 'liner', 'custom-pizza-liners': 'liner' }
-export const unitFor = (slug) => UNIT_BY_SLUG[slug] ?? 'sheet'
 export const PACK_LINE = `${PACK_QTY.toLocaleString('en-US')} sheets for ${money(PACK_PRICE)}`
 
 /** Production after proof approval, then transit, in business days. TRANSIT_DAYS is the US

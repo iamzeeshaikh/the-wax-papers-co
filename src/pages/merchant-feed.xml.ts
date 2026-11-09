@@ -1,9 +1,9 @@
 // Google Merchant feed, built from the same catalog and the same src/lib/order.mjs
 // constants as the product pages, their JSON-LD, the checkout and api/order.js:
-// one item per product, priced per sheet ($0.04, minimum order 1,000), free shipping.
+// one item per product, 1,000 sheets for $40.00, free US shipping.
 import type { APIRoute } from 'astro';
 import { products } from '../data/products';
-import { PACK_QTY, UNIT_PRICE_TEXT, SHIP_COUNTRIES, HANDLING_DAYS, TRANSIT_DAYS } from '../lib/order.mjs';
+import { PACK_QTY, PACK_PRICE_TEXT, SHIP_COUNTRIES, HANDLING_DAYS, TRANSIT_DAYS } from '../lib/order.mjs';
 
 const SITE = 'https://thewaxpapers.co';
 const x = (s: unknown) => String(s ?? '').replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[c]!);
@@ -14,13 +14,14 @@ export const GET: APIRoute = () => {
     const imgs = [p.heroImage, ...p.images].filter((img, i, arr) => img && arr.indexOf(img) === i).slice(0, 6).map(abs);
     return `  <item>
     <g:id>TWP-${x(p.slug)}</g:id>
-    <title>${x(`${p.title} - Custom Printed`)}</title>
+    <title>${x(`${p.title} - ${PACK_QTY.toLocaleString('en-US')} Custom Printed Sheets`)}</title>
     <description>${x(`${p.metaDescription} Minimum order ${PACK_QTY.toLocaleString('en-US')} sheets on our standard printed build, after a free digital proof.`)}</description>
     <link>${SITE}/products/${x(p.slug)}/</link>
     <g:image_link>${x(imgs[0])}</g:image_link>${imgs.slice(1).map((u) => `\n    <g:additional_image_link>${x(u)}</g:additional_image_link>`).join('')}
     <g:availability>in_stock</g:availability>
     <g:condition>new</g:condition>
-    <g:price>${UNIT_PRICE_TEXT} USD</g:price>
+    <g:price>${PACK_PRICE_TEXT} USD</g:price>
+    <g:multipack>${PACK_QTY}</g:multipack>
     <g:brand>The Wax Papers</g:brand>
     <g:identifier_exists>no</g:identifier_exists>
     <g:mpn>${x(p.slug)}</g:mpn>
