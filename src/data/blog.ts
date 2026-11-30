@@ -8,9 +8,16 @@ export interface BlogPost {
   excerpt: string;
   content: string;
   relatedProducts: string[];
+  /** When true, `content` is finished HTML and is rendered as written (no markdown conversion). */
+  html?: boolean;
+  /** The post's own questions: the visible FAQ block and the page's FAQPage schema. Plain-text answers. */
+  faqs?: { q: string; a: string }[];
+  /** Slug of the product whose hero photo is the featured image, og:image and schema image. */
+  imageFrom?: string;
+  imageAlt?: string;
 }
 
-export const blogPosts: BlogPost[] = [
+const originalPosts: BlogPost[] = [
   {
     slug: 'what-is-custom-wax-paper-used-for',
     title: 'What Is Custom Wax Paper Used For',
@@ -734,6 +741,19 @@ A: Online prices start from $0.04 per sheet, with a minimum order of 1,000 sheet
     `,
   },
 ];
+
+/*
+ * Later articles are one file each in `src/data/posts/<slug>.ts`, exporting
+ * `post`. They are picked up here with no import to add, and are listed ahead
+ * of the original eight, newest first. The `!` pattern skips macOS AppleDouble
+ * sidecars.
+ */
+const postFiles = import.meta.glob<{ post: BlogPost }>(['./posts/*.ts', '!**/._*'], { eager: true });
+const laterPosts = Object.values(postFiles)
+  .map((file) => file.post)
+  .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+
+export const blogPosts: BlogPost[] = [...laterPosts, ...originalPosts];
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   return blogPosts.find(p => p.slug === slug);

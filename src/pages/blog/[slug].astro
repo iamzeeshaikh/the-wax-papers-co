@@ -4,8 +4,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import { blogPosts, getBlogPostBySlug } from '../../data/blog';
-import { getRelatedProducts } from '../../data/products';
-import { imgThumb } from '../../lib/img';
+import { getRelatedProducts, getProductBySlug } from '../../data/products';
+import { imgThumb, imgFull, imgSrcset } from '../../lib/img';
 
 export async function getStaticPaths() {
   return blogPosts.map(p => ({ params: { slug: p.slug } }));
@@ -18,6 +18,14 @@ if (!post) return Astro.redirect('/blog');
 const related = getRelatedProducts(post.relatedProducts).slice(0, 3);
 const canonicalUrl = `https://thewaxpapers.co/blog/${post.slug}/`;
 
+// Featured image: a post may borrow one product's hero photo (`imageFrom`).
+// Posts without one keep the site-wide share image and show no photo.
+const DEFAULT_SHARE_IMAGE = '/images/products/custom-food-paper/custom food paper-PBEE-1.webp';
+const imageProduct = post.imageFrom ? getProductBySlug(post.imageFrom) : undefined;
+if (post.imageFrom && !imageProduct) throw new Error(`Blog post "${post.slug}": imageFrom "${post.imageFrom}" is not a product slug`);
+const featuredImage = imageProduct?.heroImage;
+const shareImage = featuredImage ?? DEFAULT_SHARE_IMAGE;
+
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
@@ -26,6 +34,7 @@ const articleSchema = {
   "name": post.h1,
   "description": post.metaDescription,
   "url": canonicalUrl,
+  "image": encodeURI(`https://thewaxpapers.co${shareImage}`),
   "datePublished": post.date,
   "dateModified": post.date,
   "inLanguage": "en-US",
@@ -88,6 +97,7 @@ function processContent(content: string): string {
   title={post.metaTitle}
   description={post.metaDescription}
   canonical={canonicalUrl}
+  ogImage={shareImage}
   schema={[articleSchema, breadcrumbSchema]}
 >
   <Fragment slot="navbar"><Navbar /></Fragment>
@@ -117,7 +127,21 @@ function processContent(content: string): string {
             <p class="blog-excerpt">{post.excerpt}</p>
           </header>
 
-          <div class="prose blog-content" set:html={processContent(post.content)} />
+          {featuredImage && (
+            <img
+              class="blog-featured-image"
+              src={imgFull(featuredImage)}
+              srcset={imgSrcset(featuredImage)}
+              sizes="(max-width: 1000px) 100vw, 760px"
+              alt={post.imageAlt ?? post.title}
+              width="1000"
+              height="1000"
+              decoding="async"
+              fetchpriority="high"
+            />
+          )}
+
+          <div class="prose blog-content" set:html={post.html ? post.content.trim() : processContent(post.content)} />
 
           <!-- Related products inline -->
           {related.length > 0 && (
@@ -168,7 +192,7 @@ function processContent(content: string): string {
     </div>
   </article>
 
-  <ExtraFaqs />
+  <ExtraFaqs faqs={post.faqs} />
   <Fragment slot="footer"><Footer /></Fragment>
 </BaseLayout>
 
@@ -183,6 +207,8 @@ function processContent(content: string): string {
   .blog-date-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-copper); display: block; margin-bottom: 0.75rem; }
   .blog-h1 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); color: var(--color-brown); margin-bottom: 1rem; }
   .blog-excerpt { font-size: 1.05rem; color: var(--color-gray-600); line-height: 1.75; }
+
+  .blog-featured-image { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); margin-bottom: 2.5rem; }
 
   .blog-related-products { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--color-gray-200); }
   .blog-related-products h2 { font-size: 1.3rem; color: var(--color-brown); margin-bottom: 1.25rem; }

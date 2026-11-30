@@ -1,8 +1,16 @@
 ---
 // A FAQ block plus its FAQPage node for pages that had no FAQs of their own.
 import { extraFaqs, extraHeading, faqPageSchema } from '../lib/page-faqs';
+import type { Faq } from '../lib/page-faqs';
+
+interface Props {
+  /** A page's own questions. When given, they replace the route lookup. */
+  faqs?: Faq[];
+}
+
 const route = Astro.url.pathname;
-const faqs = extraFaqs(route);
+const own = Astro.props.faqs ?? [];
+const faqs = own.length > 0 ? own : extraFaqs(route);
 ---
 {faqs.length > 0 && (
   <section class="section faq-section-product">
